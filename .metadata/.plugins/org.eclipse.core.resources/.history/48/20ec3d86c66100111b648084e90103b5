@@ -1,0 +1,68 @@
+package com.example.demo.Controller;
+
+
+//package com.pincodethyme.demo.Controller;
+
+import com.pincodethyme.demo.Repo.userloginrepo;
+import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
+
+@Controller
+public class loginUserController {
+
+    @Autowired
+    private userloginrepo repo;
+
+    @GetMapping("/")
+    public String loginPage(Model model) {
+        model.addAttribute("user", new loginusers());
+        return "login";
+    }
+
+    @GetMapping("/register")
+    public String registerPage(Model model) {
+        model.addAttribute("user", new loginusers());
+        return "registration";
+    }
+
+    @PostMapping("/saveUser")
+    public String saveUser(@Valid @ModelAttribute("user") loginusers users,
+                           BindingResult result) {
+        if (result.hasErrors()) {
+            return "registration";
+        }
+        repo.save(users);
+        return "redirect:/";
+    }
+
+    @PostMapping("/login")
+    public String login(@ModelAttribute("user") loginusers user,
+                        HttpSession session,
+                        Model model) {
+        loginusers dbUser = repo.findByUsernameAndPassword(
+                user.getUsername(), user.getPassword());
+
+        if (dbUser != null) {
+            session.setAttribute("loggedUser", dbUser);
+            return "redirect:/pincode/list";
+        } else {
+            model.addAttribute("error", "Invalid credentials");
+            return "login";
+        }
+    }
+
+    @GetMapping("/logout")
+    public String logout(HttpSession session) {
+        try {
+            session.invalidate();
+            return "redirect:/";
+        } catch (Exception e) {
+            return "error";
+        }
+    }
+}

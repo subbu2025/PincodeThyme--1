@@ -1,0 +1,24 @@
+
+
+import java.util.List;
+
+public interface pincodeThymeiServ {
+
+    // Create a new pincode record
+    PincodesThyme createid(PincodesThyme pin);
+
+    // Get a pincode record by ID
+    PincodesThyme getByID(Long id);
+
+    // Get all pincode records
+    List<PincodesThyme> getAll();
+
+    // Update a pincode record by ID
+    PincodesThyme updateById(Long id, PincodesThyme pins);
+
+    // Delete a pincode record by ID
+    void deleteById(Long id);
+
+    // Save a pincode record (create or update)
+    PincodesThyme save(PincodesThyme pincode);
+}

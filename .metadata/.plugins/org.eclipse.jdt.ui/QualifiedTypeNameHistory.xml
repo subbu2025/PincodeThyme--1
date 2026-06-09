@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="com.example.demo.Entity.LoginUsers"/>
+    <fullyQualifiedTypeName name="com.example.demo.Repo.UserLoginRepo"/>
+    <fullyQualifiedTypeName name="com.example.demo.Entity.PincodesThyme"/>
+    <fullyQualifiedTypeName name="com.example.demo.Repo.PincodeThymeRepo"/>
+    <fullyQualifiedTypeName name="com.example.demo.Service.pincodeThymeiServ"/>
+</qualifiedTypeNameHistroy>

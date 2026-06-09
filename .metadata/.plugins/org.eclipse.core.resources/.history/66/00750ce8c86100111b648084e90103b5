@@ -1,0 +1,58 @@
+package com.example.demo.ServImpl;
+
+
+
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.Entity.PincodesThyme;
+import com.example.demo.Repo.PincodeThymeRepo;
+
+import java.util.List;
+
+@Service
+public class pincodeThymeiServimpl implements pincodeThymeiServ {
+
+    @Autowired
+    private PincodeThymeRepo PinRepo;
+
+    
+    public PincodesThyme createid(PincodesThyme pin) {
+        return PinRepo.save(pin);
+    }
+
+    @Override
+    public PincodesThyme getByID(Long id) {
+        return PinRepo.findById(id).orElse(null);
+    }
+
+    @Override
+    public List<PincodesThyme> getAll() {
+        return PinRepo.findAll();
+    }
+
+    @Override
+    public PincodesThyme updateById(Long id, PincodesThyme pins) {
+        PincodesThyme existing = PinRepo.findById(id).orElse(null);
+        if (existing != null) {
+            existing.setPincode(pins.getPincode());
+            existing.setAreaName(pins.getAreaName());
+            existing.setCity(pins.getCity());
+            existing.setState(pins.getState());
+            existing.setImage(pins.getImage());
+            return PinRepo.save(existing);
+        }
+        return null;
+    }
+
+    @Override
+    public void deleteById(Long id) {
+        PinRepo.deleteById(id);
+    }
+
+    @Override
+    public PincodesThyme save(PincodesThyme pincode) {
+        return PinRepo.save(pincode);
+    }
+}

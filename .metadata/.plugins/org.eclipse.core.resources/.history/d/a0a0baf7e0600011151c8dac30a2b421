@@ -1,0 +1,13 @@
+package com.example.demo.Repo;
+
+
+
+
+import com.pincodethyme.demo.Entity.loginusers;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface UserLoginRepo extends JpaRepository<LoginUsers, Long> {
+
+    // Custom query method to authenticate users
+    LoginUsers findByUsernameAndPassword(String username, String password);
+}
